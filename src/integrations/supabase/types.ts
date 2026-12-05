@@ -49,6 +49,7 @@ export type Database = {
           user_agent: string | null
           why_programme: string | null
         }
+        ComputedFields: never
         Insert: {
           city: string
           cohort?: string
@@ -142,6 +143,7 @@ export type Database = {
           utm_medium: string | null
           utm_source: string | null
         }
+        ComputedFields: never
         Insert: {
           bigin_contact_id?: string | null
           bigin_deal_id?: string | null
@@ -201,6 +203,7 @@ export type Database = {
           resume_url: string | null
           status: string
         }
+        ComputedFields: never
         Insert: {
           cover_letter?: string | null
           created_at?: string
@@ -250,6 +253,7 @@ export type Database = {
           title: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           department: string
@@ -293,6 +297,7 @@ export type Database = {
           white_paper_downloaded: boolean | null
           zoho_sync_error: string | null
         }
+        ComputedFields: never
         Insert: {
           company_name: string
           created_at?: string
@@ -351,6 +356,7 @@ export type Database = {
           submitted_at: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           bigin_contact_error?: string | null
           bigin_contact_status?: string
@@ -421,6 +427,7 @@ export type Database = {
           key_hash: string
           name: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           key_hash: string
@@ -440,6 +447,7 @@ export type Database = {
           role: Database["public"]["Enums"]["app_role"]
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -466,6 +474,7 @@ export type Database = {
           scope: string | null
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           access_api_domain?: string | null
           access_expires_at?: string | null
