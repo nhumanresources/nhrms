@@ -1,5 +1,10 @@
 # Roadmap
 
+## Scout Lite (Dec 5, 2026)
+- [x] Add isolated /scout-lite page with existing site header/footer, page-specific metadata and mobile layout.
+- [x] Add illustrative pipeline animation and local QR generation/copy/download; verify desktop, phone and reduced motion.
+- [x] Preserve all existing pages and integrations; do not publish.
+
 - [x] Build the branded EPF Wage Ceiling Advisory landing page and gated form.
 - [x] Stage the durable lead table migration for review without applying it.
 - [x] Stage the validated Bigin sync function for review without deploying it.
