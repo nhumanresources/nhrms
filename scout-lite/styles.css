@@ -52,6 +52,7 @@ html:has(.scout-page) {scroll-behavior: smooth; scroll-padding-top: 90px;}
 .scout .secondary {background: hsl(var(--scout-background)); border-color: hsl(var(--scout-border)); color: hsl(var(--scout-primary));}
 .scout .secondary:hover {background: hsl(var(--scout-lavender));}
 .scout .hero-caption {font-size: 11px; color: hsl(var(--scout-muted)); margin-top: 16px;}
+.scout .login-note {font-size: 11px; color: hsl(var(--scout-muted)); line-height: 1.7; margin-top: 12px; max-width: 46ch;}
 .scout .result-card {border: 1px solid hsl(var(--scout-border)); border-top: 3px solid hsl(var(--scout-primary)); border-radius: 8px; background: hsl(var(--scout-background)); padding: 26px; box-shadow: var(--scout-shadow);}
 .scout .result-top,.scout .score-row {display: flex; align-items: center; justify-content: space-between; gap: 8px;}
 .scout .label {font-size: 10px; font-weight: 700; color: hsl(var(--scout-muted));}
@@ -119,6 +120,7 @@ html:has(.scout-page) {scroll-behavior: smooth; scroll-padding-top: 90px;}
 .scout .live-demo h3 {font-size: 25px; margin: 18px 0 14px; color: inherit;}
 .scout .live-icon {font-size: 34px; line-height: 1;}
 .scout .live-demo p {font-size: 14px; line-height: 1.8; margin-bottom: 24px;}
+.scout .live-demo p.login-note {font-size: 11px; line-height: 1.7; margin: 12px 0 0; color: hsl(var(--scout-background) / .86); max-width: 46ch;}
 .scout .inverse {background: hsl(var(--scout-background)); color: hsl(var(--scout-primary)); margin-top: auto;}
 .scout .live-demo :focus-visible {outline-color: hsl(var(--scout-background));}
 .scout .qr-layout {display: grid; grid-template-columns: 1fr 280px; align-items: center; gap: 50px; max-width: 900px;}
