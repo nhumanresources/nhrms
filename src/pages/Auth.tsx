@@ -22,6 +22,9 @@ const passwordSchema = z.string()
 export default function Auth() {
   const [searchParams] = useSearchParams();
   const defaultTab = searchParams.get('register') === 'true' ? 'signup' : 'signin';
+  // Only allow same-site paths, so the link cannot send people elsewhere.
+  const redirectParam = searchParams.get('redirect') || '';
+  const redirectTo = /^\/(?!\/)[^\s]*$/.test(redirectParam) ? redirectParam : '/dashboard';
   
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
@@ -41,9 +44,9 @@ export default function Auth() {
   // Redirect if already logged in
   useEffect(() => {
     if (!authLoading && user) {
-      navigate('/dashboard');
+      navigate(redirectTo);
     }
-  }, [user, authLoading, navigate]);
+  }, [user, authLoading, navigate, redirectTo]);
 
   const validateInputs = (isSignUp: boolean): boolean => {
     try {
@@ -103,7 +106,7 @@ export default function Auth() {
         title: "Welcome Back",
         description: "Successfully signed in",
       });
-      navigate('/dashboard');
+      navigate(redirectTo);
     }
   };
 
@@ -134,7 +137,7 @@ export default function Auth() {
         title: "Account Created",
         description: "Your account has been created successfully",
       });
-      navigate('/dashboard');
+      navigate(redirectTo);
     }
   };
 

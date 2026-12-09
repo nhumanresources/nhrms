@@ -2,7 +2,7 @@ import { Toaster } from "@/components/ui/toaster";
 import { Toaster as Sonner } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { useState, useEffect } from "react";
+import { useState, useEffect, lazy, Suspense } from "react";
 import { Routes, Route, Navigate } from "react-router-dom";
 import { applySecurityMeasures } from "./utils/securityUtils";
 import { AuthProvider } from "./contexts/AuthContext";
@@ -80,6 +80,18 @@ import LearningPaths from "./pages/academy/LearningPaths";
 import Resources from "./pages/academy/Resources";
 import AcademyApplySummer2026 from "./pages/AcademyApplySummer2026";
 import FreeHRComplianceAudit from "./pages/FreeHRComplianceAudit";
+
+// Resume Builder pages load on demand so they don't slow down the rest of the site.
+const ResumeLayout = lazy(() => import("./pages/resume/ResumeLayout"));
+const ResumeBuilder = lazy(() => import("./pages/resume/ResumeBuilder"));
+const ResumeJobs = lazy(() => import("./pages/resume/ResumeJobs"));
+const ResumeApply = lazy(() => import("./pages/resume/ResumeApply"));
+const ResumeApplications = lazy(() => import("./pages/resume/ResumeApplications"));
+const RecruiterInbox = lazy(() => import("./pages/resume/RecruiterInbox"));
+
+const PageLoading = () => (
+  <div className="min-h-screen flex items-center justify-center text-sm text-muted-foreground">Loading…</div>
+);
 
 const App = () => {
   const [queryClient] = useState(() => new QueryClient());
@@ -202,6 +214,16 @@ const App = () => {
             <Route path="/free-hr-compliance-audit" element={<FreeHRComplianceAudit />} />
             <Route path="/free-hr-compliance-audit-india" element={<Navigate to="/free-hr-compliance-audit" replace />} />
             
+            {/* Resume Builder */}
+            <Route path="/resume-builder" element={<Suspense fallback={<PageLoading />}><ResumeLayout /></Suspense>}>
+              <Route index element={<Suspense fallback={<PageLoading />}><ResumeBuilder /></Suspense>} />
+              <Route path="jobs" element={<Suspense fallback={<PageLoading />}><ResumeJobs /></Suspense>} />
+              <Route path="apply/:jobId" element={<Suspense fallback={<PageLoading />}><ResumeApply /></Suspense>} />
+              <Route path="applications" element={<Suspense fallback={<PageLoading />}><ResumeApplications /></Suspense>} />
+            </Route>
+            <Route path="/resume" element={<Navigate to="/resume-builder" replace />} />
+            <Route path="/recruiter" element={<Suspense fallback={<PageLoading />}><RecruiterInbox /></Suspense>} />
+
             <Route path="*" element={<NotFound />} />
           </Routes>
         </TooltipProvider>

@@ -139,6 +139,12 @@ export default function Footer() {
                 </a>
               </li>
               <li>
+                <Link to="/resume-builder" className="text-muted-foreground hover:text-primary transition-colors flex items-center">
+                  <ArrowRight className="h-3 w-3 mr-2" />
+                  Free Resume Builder
+                </Link>
+              </li>
+              <li>
                 <Link to="/careers/internships" className="text-muted-foreground hover:text-primary transition-colors flex items-center">
                   <ArrowRight className="h-3 w-3 mr-2" />
                   Internship Programs

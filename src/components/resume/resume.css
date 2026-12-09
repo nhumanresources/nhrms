@@ -1,0 +1,53 @@
+/* Resume Builder: page breaks and printing. */
+
+.resume-doc .resume-entry,
+.resume-doc li {
+  break-inside: avoid;
+}
+.resume-doc h2 {
+  break-after: avoid;
+}
+.resume-doc a {
+  text-decoration: none;
+}
+
+#resume-print-root {
+  display: none;
+}
+
+@media print {
+  @page {
+    size: A4;
+    margin: 12mm 14mm;
+  }
+  html.printing-resume,
+  html.printing-resume body {
+    background: #fff !important;
+  }
+  html.printing-resume body > *:not(#resume-print-root) {
+    display: none !important;
+  }
+  html.printing-resume #resume-print-root {
+    display: block !important;
+  }
+  html.printing-resume #resume-print-root .resume-doc {
+    width: auto !important;
+  }
+  html.printing-resume * {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+}
+
+/* Keep the site's heading styles out of the resume. */
+.resume-doc h1,
+.resume-doc h2,
+.resume-doc h3 {
+  font-family: inherit;
+  line-height: 1.2;
+}
+.resume-doc p,
+.resume-doc li,
+.resume-doc div {
+  font-family: inherit;
+}
