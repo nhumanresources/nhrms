@@ -127,6 +127,9 @@ export const MobileNavItems = () => (
           <a href="https://jobs.nhrms.com/jobs/Careers" target="_blank" rel="noopener noreferrer" className="block px-3 py-2 text-sm hover:bg-white rounded-md transition-colors">
             Job Opportunities
           </a>
+          <Link to="/resume-builder" className="block px-3 py-2 text-sm hover:bg-white rounded-md transition-colors">
+            Free Resume Builder
+          </Link>
           
           {/* Blog */}
           <div className="mt-2 px-2 py-1 text-xs font-semibold text-primary/70">Blog</div>

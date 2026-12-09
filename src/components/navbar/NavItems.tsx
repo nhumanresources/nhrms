@@ -181,6 +181,9 @@ export const NavItems = ({ isActive, isScrolled }: NavItemsProps) => {
             <a href="https://jobs.nhrms.com/jobs/Careers" target="_blank" rel="noopener noreferrer" className="block px-4 py-2 text-sm text-foreground hover:bg-gray-50 rounded-md transition-colors" role="menuitem">
               Job Opportunities
             </a>
+            <Link to="/resume-builder" className="block px-4 py-2 text-sm text-foreground hover:bg-gray-50 rounded-md transition-colors" role="menuitem">
+              Free Resume Builder
+            </Link>
             
             {/* Separator */}
             <div className="my-2 border-t border-border/30" />

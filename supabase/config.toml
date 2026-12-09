@@ -8,3 +8,9 @@ verify_jwt = false
 
 [functions.rss-feed]
 verify_jwt = false
+
+[functions.resume-jobs]
+verify_jwt = false
+
+[functions.resume-ai]
+verify_jwt = true

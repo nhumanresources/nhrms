@@ -121,6 +121,8 @@ export type Database = {
       }
       job_applications: {
         Row: {
+          answers: Json | null
+          applicant_user_id: string | null
           cover_letter: string | null
           created_at: string
           email: string
@@ -129,10 +131,15 @@ export type Database = {
           linkedin_url: string | null
           name: string
           phone: string
+          profile_snapshot: Json | null
+          resume_profile_id: string | null
           resume_url: string | null
+          source: string
           status: string
         }
         Insert: {
+          answers?: Json | null
+          applicant_user_id?: string | null
           cover_letter?: string | null
           created_at?: string
           email: string
@@ -141,10 +148,15 @@ export type Database = {
           linkedin_url?: string | null
           name: string
           phone: string
+          profile_snapshot?: Json | null
+          resume_profile_id?: string | null
           resume_url?: string | null
+          source?: string
           status?: string
         }
         Update: {
+          answers?: Json | null
+          applicant_user_id?: string | null
           cover_letter?: string | null
           created_at?: string
           email?: string
@@ -153,7 +165,10 @@ export type Database = {
           linkedin_url?: string | null
           name?: string
           phone?: string
+          profile_snapshot?: Json | null
+          resume_profile_id?: string | null
           resume_url?: string | null
+          source?: string
           status?: string
         }
         Relationships: [
@@ -178,6 +193,7 @@ export type Database = {
           qualifications: string[]
           responsibilities: string[]
           salary_range: string | null
+          screening_questions: string[]
           title: string
           updated_at: string
         }
@@ -192,6 +208,7 @@ export type Database = {
           qualifications?: string[]
           responsibilities?: string[]
           salary_range?: string | null
+          screening_questions?: string[]
           title: string
           updated_at?: string
         }
@@ -206,6 +223,7 @@ export type Database = {
           qualifications?: string[]
           responsibilities?: string[]
           salary_range?: string | null
+          screening_questions?: string[]
           title?: string
           updated_at?: string
         }
@@ -247,6 +265,33 @@ export type Database = {
           synced_to_zoho?: boolean | null
           white_paper_downloaded?: boolean | null
           zoho_sync_error?: string | null
+        }
+        Relationships: []
+      }
+      resume_profiles: {
+        Row: {
+          created_at: string
+          data: Json
+          id: string
+          label: string
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          created_at?: string
+          data: Json
+          id?: string
+          label?: string
+          updated_at?: string
+          user_id?: string
+        }
+        Update: {
+          created_at?: string
+          data?: Json
+          id?: string
+          label?: string
+          updated_at?: string
+          user_id?: string
         }
         Relationships: []
       }
