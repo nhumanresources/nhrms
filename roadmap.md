@@ -1,5 +1,10 @@
 # Roadmap
 
+## Academy-aligned website revamp (Dec 28, 2026)
+- [x] Apply the yellow, cream, charcoal and white palette to the main site and Connect, EPF advisory and Maharashtra wages pages.
+- [x] Keep Scout Lite, content, forms and integrations unchanged.
+- [x] Verify desktop and phone layouts, navigation, banner contrast and existing form interactions; no test leads sent.
+
 ## Scout Lite (Dec 5, 2026)
 - [x] Add isolated /scout-lite page with existing site header/footer, page-specific metadata and mobile layout.
 - [x] Add illustrative pipeline animation and local QR generation/copy/download; verify desktop, phone and reduced motion.

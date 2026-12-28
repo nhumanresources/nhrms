@@ -1,0 +1,173 @@
+/* Academy-aligned visual layer. Not loaded by Scout Lite or internal tools. */
+:root {
+  --background: 45 100% 98%;
+  --foreground: 0 0% 11%;
+  --card: 0 0% 100%;
+  --card-foreground: 0 0% 11%;
+  --popover: 0 0% 100%;
+  --popover-foreground: 0 0% 11%;
+  --primary: 0 0% 11%;
+  --primary-foreground: 0 0% 100%;
+  --secondary: 49.882353 100% 50%;
+  --secondary-foreground: 0 0% 11%;
+  --accent: 49.882353 100% 50%;
+  --accent-foreground: 0 0% 11%;
+  --muted: 43.636364 100% 91.372549%;
+  --muted-foreground: 210 13.72549% 40%;
+  --border: 42 26% 83%;
+  --input: 42 26% 83%;
+  --ring: 0 0% 11%;
+  --brand-yellow: 49.882353 100% 50%;
+  --brand-cream: 43.636364 100% 91.372549%;
+  --brand-cream-light: 46 100% 94.117647%;
+  --brand-charcoal: 0 0% 11%;
+  --brand-footer: 0 0% 20%;
+  --brand-footer-deep: 0 0% 13%;
+  --brand-orange: 29.52 100% 49.019608%;
+  --brand-on-dark: 0 0% 88%;
+  --gradient-warm: linear-gradient(135deg, hsl(var(--brand-yellow)), hsl(var(--brand-yellow)));
+  --gradient-navy: linear-gradient(135deg, hsl(var(--brand-charcoal)), hsl(var(--brand-footer)));
+  --gradient-cream: linear-gradient(180deg, hsl(var(--brand-cream-light)), hsl(var(--brand-cream)));
+  --gradient-hero: linear-gradient(135deg, hsl(var(--brand-charcoal) / .95), hsl(var(--brand-footer-deep) / .85));
+  --sidebar-background: 0 0% 100%;
+  --sidebar-foreground: 0 0% 11%;
+  --sidebar-primary: 0 0% 11%;
+  --sidebar-primary-foreground: 0 0% 100%;
+  --sidebar-accent: 44 100% 91%;
+  --sidebar-accent-foreground: 0 0% 11%;
+  --sidebar-border: 42 26% 83%;
+  --sidebar-ring: 0 0% 11%;
+}
+.dark {
+  --background: 0 0% 11%; --foreground: 0 0% 96%;
+  --card: 0 0% 16%; --card-foreground: 0 0% 96%;
+  --popover: 0 0% 16%; --popover-foreground: 0 0% 96%;
+  --primary: 50 100% 50%; --primary-foreground: 0 0% 11%;
+  --muted: 0 0% 20%; --muted-foreground: 0 0% 75%;
+  --border: 0 0% 30%; --input: 0 0% 30%; --ring: 50 100% 50%;
+}
+
+/* Retain the compiled site's layout, content, and interaction code. */
+#root .text-gradient-warm, #root .text-gradient {
+  background: none; color: hsl(var(--foreground));
+  -webkit-text-fill-color: currentColor; filter: none;
+}
+#root .text-secondary { color: hsl(var(--foreground)); }
+#root .btn-primary-premium, #root .bg-secondary.text-white,
+#root [class*="from-secondary"].text-white {
+  background: hsl(var(--brand-yellow)); color: hsl(var(--brand-charcoal));
+}
+#root .btn-primary-premium:hover { background: hsl(var(--brand-yellow) / .85); }
+#root .btn-primary-premium { border-color: hsl(var(--brand-yellow)); }
+#root nav.fixed { background: hsl(var(--card)); border-bottom: 1px solid hsl(var(--border)); }
+#root nav.fixed > .container :is(a, button) { color: hsl(var(--brand-charcoal)); }
+#root nav.fixed > .container :is(a, button):hover,
+#root nav.fixed > .container [aria-expanded="true"],
+#root nav.fixed > .container a[aria-current="page"] {
+  background-color: hsl(var(--brand-yellow)); color: hsl(var(--brand-charcoal));
+}
+#root nav.fixed .text-gradient-warm { color: hsl(var(--brand-charcoal)); }
+#root nav.fixed :is(.text-white, .text-white\/70, .text-white\/80) { color: hsl(var(--brand-charcoal)); }
+#root nav.fixed a.bg-primary { background: hsl(var(--brand-yellow)); color: hsl(var(--brand-charcoal)); }
+#root :is(a, button).bg-background.text-white { color: hsl(var(--brand-charcoal)); }
+#root :is(h1, h2)[class*="from-future"], #root :is(h1, h2)[class*="from-neural"] {
+  background: none; color: hsl(var(--foreground)); -webkit-text-fill-color: currentColor;
+}
+#root :is(a, button)[class*="from-future"], #root :is(a, button)[class*="from-neural"] {
+  background: hsl(var(--brand-yellow)); color: hsl(var(--brand-charcoal));
+}
+#root section:has(> .from-primary) :is(.text-secondary, .text-gradient-warm, .text-gradient) {
+  color: hsl(var(--brand-yellow)); -webkit-text-fill-color: currentColor;
+}
+#root main > section[class*="h-[92vh]"] .text-gradient-warm,
+#root main > section[class*="h-[92vh]"] .text-secondary,
+#root main > section[class*="h-[92vh]"] .group:hover .group-hover\:text-secondary {
+  color: hsl(var(--brand-yellow)); -webkit-text-fill-color: currentColor;
+}
+#root main > section[class*="h-[92vh]"] h1 { text-shadow: none !important; }
+#root main > section[class*="h-[92vh]"] [class*="from-secondary/20"] { opacity: .25; }
+#root main > section.bg-muted\/30 { background: hsl(var(--brand-cream)); }
+#root .card-premium { background: hsl(var(--card)); border-color: hsl(var(--border)); }
+#root .card-premium:hover { border-color: hsl(var(--brand-yellow)); }
+#root :is(.bg-primary, .from-primary).text-white .text-secondary {
+  color: hsl(var(--brand-yellow));
+}
+#root footer {
+  --foreground: 0 0% 96%; --primary: 50 100% 50%;
+  --muted-foreground: 0 0% 82%; --border: 0 0% 35%;
+  background: linear-gradient(180deg, hsl(var(--brand-footer)), hsl(var(--brand-footer-deep)));
+  color: hsl(var(--foreground));
+}
+#root footer .text-secondary { color: hsl(var(--brand-yellow)); }
+#root footer :is(a, button):hover { color: hsl(var(--brand-yellow)); }
+#root footer a.bg-background {
+  background: hsl(var(--brand-yellow)); color: hsl(var(--brand-charcoal));
+  border-color: hsl(var(--brand-yellow));
+}
+#root footer a.bg-background:hover { background: hsl(var(--brand-yellow) / .85); }
+
+/* Standalone landing pages share the palette, not the site's scripts. */
+.academy-connect {
+  --navy: hsl(var(--brand-charcoal)); --navy2: hsl(var(--brand-footer));
+  --y: hsl(var(--brand-yellow)); --w: hsl(var(--brand-charcoal));
+  --mut: hsl(var(--muted-foreground)); --line: hsl(var(--border)); --err: hsl(0 70% 38%);
+  background: hsl(var(--background));
+}
+.academy-connect header { background: hsl(var(--card)); }
+.academy-connect a { color: hsl(var(--foreground)); }
+.academy-connect .brand span { color: hsl(var(--foreground)); }
+.academy-connect .hero { border-bottom: 1px solid var(--line); }
+.academy-connect .eyebrow { background: var(--y); color: var(--navy); border-color: var(--y); }
+.academy-connect h1 em { color: var(--navy); box-shadow: inset 0 -.18em var(--y); }
+.academy-connect .card, .academy-connect .form-box { background: hsl(var(--card)); }
+.academy-connect .card .tag, .academy-connect .thanks h2 { color: var(--navy); }
+.academy-connect .card:hover { border-color: var(--navy); }
+.academy-connect .card[aria-pressed="true"] { background: hsl(var(--brand-cream)); border-color: var(--navy); }
+.academy-connect :is(input, select, textarea) { background: hsl(var(--card)); border-color: var(--line); color: var(--navy); }
+.academy-connect select option { color: var(--navy); }
+.academy-connect :is(input, select, textarea, .card, .btn):focus-visible { outline-color: var(--navy); }
+.academy-connect [aria-invalid="true"] { border-color: var(--err); }
+.academy-connect footer { background: hsl(var(--brand-footer-deep)); color: hsl(var(--brand-on-dark)); }
+.academy-connect footer a { color: var(--y); }
+
+.academy-epf {
+  --page: hsl(var(--background)); --surface: hsl(var(--card)); --ink: hsl(var(--foreground));
+  --muted: hsl(var(--muted-foreground)); --navy: hsl(var(--brand-charcoal));
+  --navy-soft: hsl(var(--brand-footer)); --orange: hsl(var(--brand-charcoal));
+  --gold: hsl(var(--brand-yellow)); --line: hsl(var(--border));
+}
+.academy-epf .form-panel { border-top-color: var(--gold); }
+.academy-epf .submit { background: var(--gold); color: var(--ink); }
+.academy-epf .inside { background: hsl(var(--brand-cream)); }
+.academy-epf .stat-card { border-top: 4px solid var(--gold); }
+.academy-epf .closing a { background: var(--gold); }
+.academy-epf input:focus { border-color: var(--navy); box-shadow: 0 0 0 3px hsl(var(--brand-yellow) / .4); }
+.academy-epf footer { background: hsl(var(--brand-footer-deep)); color: hsl(var(--brand-on-dark)); }
+
+.academy-wages {
+  --surface: hsl(var(--card)); --muted: hsl(var(--brand-cream-light)); --border: hsl(var(--input));
+  --text: hsl(var(--foreground)); --sub: hsl(var(--muted-foreground));
+  --brand-a: hsl(var(--brand-yellow)); --brand-b: hsl(var(--brand-charcoal));
+}
+.academy-wages .brand { background: none; color: var(--text); }
+.academy-wages .hero { background: hsl(var(--brand-charcoal)); }
+.academy-wages .hero h1 { color: hsl(var(--card)); }
+.academy-wages .hero h1 span { background: none; color: var(--brand-a); }
+.academy-wages .hero p { color: hsl(var(--brand-on-dark)); }
+.academy-wages .pill b { color: var(--brand-a); }
+.academy-wages .badge { background: var(--brand-a); color: var(--text); border-color: var(--brand-a); }
+.academy-wages thead th { background: hsl(var(--brand-cream)); color: var(--text); }
+.academy-wages tbody tr:hover, .academy-wages .legend { background: hsl(var(--brand-cream-light)); }
+.academy-wages .cta { background: hsl(var(--brand-cream)); border-color: var(--border); }
+.academy-wages .btn-primary { background: var(--brand-a); color: var(--text) !important; }
+.academy-wages .footer { background: hsl(var(--brand-footer-deep)); color: hsl(var(--brand-on-dark)); }
+
+:is(#root, .academy-connect, .academy-epf, .academy-wages) :is(a, button):focus-visible {
+  outline: 2px solid hsl(var(--ring)); outline-offset: 4px;
+}
+#root footer :is(a, button):focus-visible { outline-color: hsl(var(--brand-yellow)); }
+@media (max-width: 639px) {
+  #root main > section[class*="h-[92vh]"] { min-height: 900px; }
+  #root main > section[class*="h-[92vh]"] > button { bottom: 110px; }
+  #root main > section[class*="h-[92vh]"] > div[class*="bottom-28"] { bottom: 128px; }
+}
