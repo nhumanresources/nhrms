@@ -69,6 +69,41 @@
 #root nav.fixed .text-gradient-warm { color: hsl(var(--brand-charcoal)); }
 #root nav.fixed :is(.text-white, .text-white\/70, .text-white\/80) { color: hsl(var(--brand-charcoal)); }
 #root nav.fixed a.bg-primary { background: hsl(var(--brand-yellow)); color: hsl(var(--brand-charcoal)); }
+/* Balanced single-row navigation bar: centered links, uniform styling, no wrapping or clipping. */
+#root nav.fixed > .container > .flex { gap: 1rem; }
+#root nav.fixed > .container > .flex > a:first-child { flex: 0 0 auto; white-space: nowrap; }
+#root nav.fixed > .container > .flex > div.hidden.md\:flex {
+  flex: 1 1 auto; align-items: center; gap: 0.375rem;
+}
+#root nav.fixed > .container > .flex > div.hidden.md\:flex > :not([hidden]) ~ :not([hidden]):not(:last-child) {
+  margin-left: 0;
+}
+#root nav.fixed > .container > .flex > div.hidden.md\:flex > :first-child { margin-left: auto; }
+#root nav.fixed > .container > .flex > div.hidden.md\:flex > :last-child {
+  margin-left: auto; padding-left: 0; border-left: 0; flex: 0 0 auto;
+}
+#root nav.fixed > .container > .flex > div.hidden.md\:flex > .relative > button,
+#root nav.fixed > .container > .flex > div.hidden.md\:flex > a {
+  white-space: nowrap; font-size: 0.875rem; line-height: 1.25rem; font-weight: 500;
+  padding: 0.5rem 0.625rem; border-radius: 9999px; background: transparent;
+  display: inline-flex; align-items: center; gap: 0.375rem;
+}
+#root nav.fixed > .container > .flex > div.hidden.md\:flex > :last-child > a {
+  white-space: nowrap; font-size: 0.875rem; font-weight: 600;
+  padding: 0.5rem 0.9rem; border-radius: 9999px;
+  background: hsl(var(--brand-cream-light)); border: 1px solid hsl(var(--border));
+}
+@media (min-width: 1160px) {
+  #root nav.fixed > .container > .flex > a:first-child { min-width: 150px; }
+}
+@media (min-width: 1280px) {
+  #root nav.fixed > .container > .flex > div.hidden.md\:flex { gap: 0.625rem; }
+}
+@media (max-width: 1159px) {
+  #root nav.fixed > .container > .flex > div.hidden.md\:flex { display: none; }
+  #root nav.fixed > .container > .flex > div.md\:hidden { display: flex; }
+  #root nav.fixed > div.md\:hidden { display: block; }
+}
 #root :is(a, button).bg-background.text-white { color: hsl(var(--brand-charcoal)); }
 #root :is(h1, h2)[class*="from-future"], #root :is(h1, h2)[class*="from-neural"] {
   background: none; color: hsl(var(--foreground)); -webkit-text-fill-color: currentColor;
