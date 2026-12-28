@@ -218,6 +218,13 @@
   color: hsl(var(--brand-yellow)) !important;
   -webkit-text-fill-color: currentColor !important;
 }
-#root section:has(> div > [class*="from-primary"]) :is(.text-white, .text-white\/90, .text-white\/80, .text-white\/70) {
+#root section:has(> div > [class*="from-primary"]) :is(.text-white, .text-white\/90, .text-white\/80, .text-white\/70):not(.bg-secondary) {
   color: hsl(var(--brand-on-dark)) !important;
+}
+
+/* Primary CTA words read solid black on the yellow button, whatever sits
+   behind it. The yellow fill and the button's behaviour are untouched. */
+#root :is(a, button).bg-secondary.text-white {
+  color: #000 !important;
+  -webkit-text-fill-color: #000 !important;
 }
