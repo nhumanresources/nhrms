@@ -172,6 +172,12 @@
   background: none;
 }
 
+/* Only the Services category tabs; preserve their selected backgrounds. */
+#root [role="tablist"]:has([role="tab"][id$="-trigger-hr-technology"]) [role="tab"] {
+  color: #000 !important;
+  -webkit-text-fill-color: #000 !important;
+}
+
 :is(#root, .academy-connect, .academy-epf, .academy-wages) :is(a, button):focus-visible {
   outline: 2px solid hsl(var(--ring)); outline-offset: 4px;
 }
