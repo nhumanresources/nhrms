@@ -162,6 +162,16 @@
 .academy-wages .btn-primary { background: var(--brand-a); color: var(--text) !important; }
 .academy-wages .footer { background: hsl(var(--brand-footer-deep)); color: hsl(var(--brand-on-dark)); }
 
+/* Service names read as solid black words. Icons, badges, buttons and photo
+   panels keep their own treatment; the legibility layer further down still
+   rescues any of these words that ends up sitting on a dark panel. */
+#root :is(h2, h3).font-heading:not([class*="text-white"]),
+#root .card-premium :is(h3, div).text-xl:not([class*="text-white"]) {
+  color: #000;
+  -webkit-text-fill-color: #000;
+  background: none;
+}
+
 :is(#root, .academy-connect, .academy-epf, .academy-wages) :is(a, button):focus-visible {
   outline: 2px solid hsl(var(--ring)); outline-offset: 4px;
 }
