@@ -6,6 +6,8 @@
 - [x] Sitemap expanded from 7 to 54 public pages (verified each opens).
 - [x] Phone-menu links no longer turn faint when the menu is open.
 - [x] Readability pass on 14 key pages (desktop + tablet): fixed the invisible heading on the Free HR Compliance Audit page, footer/dark-band text flipping dark-on-dark, and corrected text blinking back.
+- [x] Light and clean redesign across every page (user choice, Dec 31): cream panels replace dark photo bands, black wording, yellow buttons, yellow marker on headline highlights, orange only on labels/active dot; slider dots and numbers no longer overlap or clip.
+- [ ] Service detail pages (e.g. Talent Acquisition) still carry their own blue/green tints: bring them into the cream/yellow palette if the user wants.
 - [ ] /careers shows the 404 page and /academy/apply-summer-2026 is a past (May 2026) intake: decide with user whether to redirect or retire.
 - [ ] Case studies and industry pages: BLOCKED on real client results from user (see audit section below).
 - [ ] Connect Google Search Console for nhrms.com and submit the sitemap after publishing (user action).

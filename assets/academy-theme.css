@@ -111,16 +111,6 @@
 #root :is(a, button)[class*="from-future"], #root :is(a, button)[class*="from-neural"] {
   background: hsl(var(--brand-yellow)); color: hsl(var(--brand-charcoal));
 }
-#root section:has(> .from-primary) :is(.text-secondary, .text-gradient-warm, .text-gradient) {
-  color: hsl(var(--brand-yellow)); -webkit-text-fill-color: currentColor;
-}
-#root main > section[class*="h-[92vh]"] .text-gradient-warm,
-#root main > section[class*="h-[92vh]"] .text-secondary,
-#root main > section[class*="h-[92vh]"] .group:hover .group-hover\:text-secondary {
-  color: hsl(var(--brand-yellow)); -webkit-text-fill-color: currentColor;
-}
-#root main > section[class*="h-[92vh]"] h1 { text-shadow: none !important; }
-#root main > section[class*="h-[92vh]"] [class*="from-secondary/20"] { opacity: .25; }
 #root main > section.bg-muted\/30 { background: hsl(var(--brand-cream)); }
 #root .card-premium { background: hsl(var(--card)); border-color: hsl(var(--border)); }
 #root .card-premium:hover { border-color: hsl(var(--brand-yellow)); }
@@ -185,11 +175,12 @@
   --brand-a: hsl(var(--brand-yellow)); --brand-b: hsl(var(--brand-charcoal));
 }
 .academy-wages .brand { background: none; color: var(--text); }
-.academy-wages .hero { background: hsl(var(--brand-charcoal)); }
-.academy-wages .hero h1 { color: hsl(var(--card)); }
-.academy-wages .hero h1 span { background: none; color: var(--brand-a); }
-.academy-wages .hero p { color: hsl(var(--brand-on-dark)); }
-.academy-wages .pill b { color: var(--brand-a); }
+.academy-wages .hero { background: hsl(var(--brand-cream)); border-bottom: 1px solid var(--border); }
+.academy-wages .hero h1 { color: var(--text); }
+.academy-wages .hero h1 span { background: linear-gradient(hsl(var(--brand-yellow)), hsl(var(--brand-yellow))) 0 88% / 100% .3em no-repeat; color: var(--text); -webkit-text-fill-color: currentColor; }
+.academy-wages .hero p { color: var(--sub); }
+.academy-wages .pill { background: hsl(var(--card)); border-color: var(--border); color: var(--text); }
+.academy-wages .pill b { color: var(--text); }
 .academy-wages .badge { background: var(--brand-a); color: var(--text); border-color: var(--brand-a); }
 .academy-wages thead th { background: hsl(var(--brand-cream)); color: var(--text); }
 .academy-wages tbody tr:hover, .academy-wages .legend { background: hsl(var(--brand-cream-light)); }
@@ -217,11 +208,6 @@
   outline: 2px solid hsl(var(--ring)); outline-offset: 4px;
 }
 #root footer :is(a, button):focus-visible { outline-color: hsl(var(--brand-yellow)); }
-@media (max-width: 639px) {
-  #root main > section[class*="h-[92vh]"] { min-height: 900px; }
-  #root main > section[class*="h-[92vh]"] > button { bottom: 110px; }
-  #root main > section[class*="h-[92vh]"] > div[class*="bottom-28"] { bottom: 128px; }
-}
 /* Legibility layer. academy-theme.js measures the colour actually rendered
    behind each piece of text and tags only the text that fails contrast there.
    Accent wording on a dark panel turns bright yellow; everything else takes a
@@ -241,21 +227,7 @@
 #root#root [data-accent="dark"] :is(.text-secondary, .text-gradient-warm, .text-gradient) {
   color: hsl(var(--brand-yellow)) !important;
   -webkit-text-fill-color: currentColor !important;
-}
-
-/* Dark photo banners: the site builds them as a section whose first child is a
-   full-bleed overlay carrying a from-primary gradient. Text on those reads light,
-   and accent wording takes the bright yellow. */
-#root section:has(> div > [class*="from-primary"]) :is(h1, h2, h3) {
-  color: hsl(0 0% 100%) !important;
-  -webkit-text-fill-color: currentColor !important;
-}
-#root section:has(> div > [class*="from-primary"]) .text-secondary {
-  color: hsl(var(--brand-yellow)) !important;
-  -webkit-text-fill-color: currentColor !important;
-}
-#root section:has(> div > [class*="from-primary"]) :is(.text-white, .text-white\/90, .text-white\/80, .text-white\/70):not(.bg-secondary) {
-  color: hsl(var(--brand-on-dark)) !important;
+  background-image: none !important;
 }
 
 /* Primary CTA words read solid black on the yellow button, whatever sits
@@ -265,55 +237,115 @@
   -webkit-text-fill-color: #000 !important;
 }
 
-/* Homepage slider: black, yellow and orange. White wording on the black
-   backdrop, bright yellow buttons and badges, orange highlight words. */
+/* ===== Light and clean redesign (31 Dec 2026) =====
+   White and cream pages, black wording, yellow buttons, orange used sparingly.
+   The former dark photo bands and charcoal sections become light panels; the
+   footer and small black cards stay as the only dark anchors. */
+:root { --brand-orange-ink: 27 100% 34%; }
+
+/* Photo overlays: a cream wash instead of a charcoal one. */
+#root .absolute:is([class~="from-primary"], [class*="from-primary/9"], [class*="from-primary/8"], [class*="from-primary/7"], [class*="from-primary/6"]):not(footer, footer *, nav, nav *) {
+  background: hsl(var(--brand-cream-light) / .93);
+}
+#root .absolute[class~="bg-gradient-to-t"]:is([class~="from-primary"], [class*="from-primary/9"], [class*="from-primary/8"], [class*="from-primary/7"], [class*="from-primary/6"]):not(footer, footer *, nav, nav *) {
+  background: linear-gradient(to top, hsl(var(--brand-cream-light)) 0%, hsl(var(--brand-cream-light) / .96) 58%, hsl(var(--brand-cream-light) / .15) 100%);
+}
+/* A second, darkening layer stacked on the same photo is dropped. */
+#root .absolute:is([class~="from-primary"], [class*="from-primary/9"], [class*="from-primary/8"], [class*="from-primary/7"], [class*="from-primary/6"]):not(footer, footer *, nav, nav *) ~ .absolute[class*="from-primary/"] { background: none; }
+/* Full charcoal sections become cream sections. */
+#root section:not(footer, footer *, nav, nav *):is(.bg-primary, [class~="from-primary"], [class*="from-primary/9"], [class*="from-primary/8"], [class*="from-primary/7"], [class*="from-primary/6"]) {
+  background: hsl(var(--brand-cream));
+  color: hsl(var(--brand-charcoal));
+  border-block: 1px solid hsl(var(--border));
+}
+/* Wording on those light panels. */
+#root :is(section, div, a):not(footer, footer *, nav, nav *):is(:has(> .absolute:is([class~="from-primary"], [class*="from-primary/9"], [class*="from-primary/8"], [class*="from-primary/7"], [class*="from-primary/6"])), :has(> .absolute > :is([class~="from-primary"], [class*="from-primary/9"], [class*="from-primary/8"], [class*="from-primary/7"], [class*="from-primary/6"])), section.bg-primary, section:is([class~="from-primary"], [class*="from-primary/9"], [class*="from-primary/8"], [class*="from-primary/7"], [class*="from-primary/6"])) :is(h1, h2, h3, h4):not(.bg-primary, .bg-primary *, .bg-secondary, .bg-secondary *) {
+  color: hsl(var(--brand-charcoal));
+  -webkit-text-fill-color: currentColor;
+  text-shadow: none;
+}
+#root :is(section, div, a):not(footer, footer *, nav, nav *):is(:has(> .absolute:is([class~="from-primary"], [class*="from-primary/9"], [class*="from-primary/8"], [class*="from-primary/7"], [class*="from-primary/6"])), :has(> .absolute > :is([class~="from-primary"], [class*="from-primary/9"], [class*="from-primary/8"], [class*="from-primary/7"], [class*="from-primary/6"])), section.bg-primary, section:is([class~="from-primary"], [class*="from-primary/9"], [class*="from-primary/8"], [class*="from-primary/7"], [class*="from-primary/6"])) :is(.text-white, .text-primary-foreground):not(.bg-primary, .bg-primary *, .bg-secondary, .bg-secondary *) {
+  color: hsl(var(--brand-charcoal));
+}
+#root :is(section, div, a):not(footer, footer *, nav, nav *):is(:has(> .absolute:is([class~="from-primary"], [class*="from-primary/9"], [class*="from-primary/8"], [class*="from-primary/7"], [class*="from-primary/6"])), :has(> .absolute > :is([class~="from-primary"], [class*="from-primary/9"], [class*="from-primary/8"], [class*="from-primary/7"], [class*="from-primary/6"])), section.bg-primary, section:is([class~="from-primary"], [class*="from-primary/9"], [class*="from-primary/8"], [class*="from-primary/7"], [class*="from-primary/6"])) :is([class*="text-white/"], [class*="text-primary-foreground/"]):not(.bg-primary, .bg-primary *, .bg-secondary, .bg-secondary *) {
+  color: hsl(var(--muted-foreground));
+}
+#root :is(section, div, a):not(footer, footer *, nav, nav *):is(:has(> .absolute:is([class~="from-primary"], [class*="from-primary/9"], [class*="from-primary/8"], [class*="from-primary/7"], [class*="from-primary/6"])), :has(> .absolute > :is([class~="from-primary"], [class*="from-primary/9"], [class*="from-primary/8"], [class*="from-primary/7"], [class*="from-primary/6"])), section.bg-primary, section:is([class~="from-primary"], [class*="from-primary/9"], [class*="from-primary/8"], [class*="from-primary/7"], [class*="from-primary/6"])) [class*="border-white"] { border-color: hsl(var(--brand-charcoal) / .14); }
+#root :is(section, div, a):not(footer, footer *, nav, nav *):is(:has(> .absolute:is([class~="from-primary"], [class*="from-primary/9"], [class*="from-primary/8"], [class*="from-primary/7"], [class*="from-primary/6"])), :has(> .absolute > :is([class~="from-primary"], [class*="from-primary/9"], [class*="from-primary/8"], [class*="from-primary/7"], [class*="from-primary/6"])), section.bg-primary, section:is([class~="from-primary"], [class*="from-primary/9"], [class*="from-primary/8"], [class*="from-primary/7"], [class*="from-primary/6"])) [class*="divide-white"] > * { border-color: hsl(var(--border)); }
+#root :is(section, div, a):not(footer, footer *, nav, nav *):is(:has(> .absolute:is([class~="from-primary"], [class*="from-primary/9"], [class*="from-primary/8"], [class*="from-primary/7"], [class*="from-primary/6"])), :has(> .absolute > :is([class~="from-primary"], [class*="from-primary/9"], [class*="from-primary/8"], [class*="from-primary/7"], [class*="from-primary/6"])), section.bg-primary, section:is([class~="from-primary"], [class*="from-primary/9"], [class*="from-primary/8"], [class*="from-primary/7"], [class*="from-primary/6"])) [class*="bg-white/"]:not(.bg-primary, .bg-primary *, .bg-secondary, .bg-secondary *) { background-color: hsl(var(--card) / .9); }
+#root :is(section, div, a):not(footer, footer *, nav, nav *):is(:has(> .absolute:is([class~="from-primary"], [class*="from-primary/9"], [class*="from-primary/8"], [class*="from-primary/7"], [class*="from-primary/6"])), :has(> .absolute > :is([class~="from-primary"], [class*="from-primary/9"], [class*="from-primary/8"], [class*="from-primary/7"], [class*="from-primary/6"])), section.bg-primary, section:is([class~="from-primary"], [class*="from-primary/9"], [class*="from-primary/8"], [class*="from-primary/7"], [class*="from-primary/6"])) :is(a, button)[class*="border-white"] {
+  background: hsl(var(--card));
+  border-color: hsl(var(--brand-charcoal));
+  color: hsl(var(--brand-charcoal));
+}
+#root :is(section, div, a):not(footer, footer *, nav, nav *):is(:has(> .absolute:is([class~="from-primary"], [class*="from-primary/9"], [class*="from-primary/8"], [class*="from-primary/7"], [class*="from-primary/6"])), :has(> .absolute > :is([class~="from-primary"], [class*="from-primary/9"], [class*="from-primary/8"], [class*="from-primary/7"], [class*="from-primary/6"])), section.bg-primary, section:is([class~="from-primary"], [class*="from-primary/9"], [class*="from-primary/8"], [class*="from-primary/7"], [class*="from-primary/6"])) :is(a, button)[class*="border-white"]:hover { background: hsl(var(--brand-yellow)); }
+
+/* Highlighted headline words: black on a yellow marker stroke. */
+#root :is(h1, h2):not(footer, footer *, nav, nav *) :is(.text-secondary, .text-gradient-warm, .text-gradient) {
+  color: hsl(var(--brand-charcoal));
+  -webkit-text-fill-color: currentColor;
+  -webkit-background-clip: border-box; background-clip: border-box;
+  background: linear-gradient(hsl(var(--brand-yellow)), hsl(var(--brand-yellow))) 0 88% / 100% .3em no-repeat;
+  -webkit-box-decoration-break: clone; box-decoration-break: clone;
+}
+/* Small section labels carry the one touch of orange. */
+#root :is(p, span, div).text-secondary.uppercase:not(footer, footer *, nav, nav *) {
+  color: hsl(var(--brand-orange-ink));
+}
+
+/* Home page banner: cream, with the photo fading in on the right. */
 #root main > section[class*="h-[92vh]"] {
-  background-color: hsl(var(--brand-charcoal));
+  background-color: hsl(var(--brand-cream-light));
+  height: max(92vh, 780px);
+  border-bottom: 1px solid hsl(var(--border));
 }
-#root main > section[class*="h-[92vh]"] h1.font-heading.text-white,
-#root main > section[class*="h-[92vh]"] h1 *,
-#root main > section[class*="h-[92vh]"] .text-secondary,
-#root main > section[class*="h-[92vh]"] .text-gradient-warm,
-#root main > section[class*="h-[92vh]"] .text-gradient,
-#root main > section[class*="h-[92vh]"] .group:hover .group-hover\:text-secondary {
-  color: #fff !important;
-  -webkit-text-fill-color: #fff !important;
-  background-image: none !important;
-  filter: none !important;
-  text-shadow: none !important;
+#root main > section[class*="h-[92vh]"] > .absolute.inset-0 > [class*="from-primary/95"] {
+  background: linear-gradient(90deg, hsl(var(--brand-cream-light)) 0%, hsl(var(--brand-cream-light) / .97) 50%, hsl(var(--brand-cream-light) / .78) 100%);
 }
-#root main > section[class*="h-[92vh]"] [class*="from-secondary/20"] {
-  opacity: 0;
+#root main > section[class*="h-[92vh]"] > .absolute.inset-0 > [class*="from-primary/40"],
+#root main > section[class*="h-[92vh]"] [class*="-inset-6"] { background: none; -webkit-backdrop-filter: none; backdrop-filter: none; }
+#root main > section[class*="h-[92vh]"] > .absolute.inset-0 > [class*="from-secondary/20"],
+#root main > section[class*="h-[92vh]"] > .blur-3xl { opacity: 0; }
+#root main > section[class*="h-[92vh]"] > .relative.z-10 { padding-bottom: 150px; }
+#root main > section[class*="h-[92vh]"] h1.font-heading.text-white { color: hsl(var(--brand-charcoal)); text-shadow: none !important; }
+#root main > section[class*="h-[92vh]"] p.text-white { color: hsl(var(--foreground) / .78); }
+#root main > section[class*="h-[92vh]"] :is(p, h1, span, a) { text-shadow: none !important; }
+/* Highlight words read deep orange... */
+#root main > section[class*="h-[92vh]"] h1 .text-gradient-warm:not(.slider-highlight-yellow) {
+  color: hsl(var(--brand-orange-ink));
+  background-image: none;
 }
+/* ...and the three requested ones keep their bright yellow, as a marker stroke. */
+#root main > section[class*="h-[92vh]"] h1 .slider-highlight-yellow { color: hsl(var(--brand-charcoal)); }
 #root main > section[class*="h-[92vh]"] .btn-primary-premium {
-  background: hsl(var(--brand-yellow));
-  border-color: hsl(var(--brand-yellow));
-  color: #1c1c1c !important;
-  -webkit-text-fill-color: #1c1c1c !important;
-  box-shadow: none;
+  background: hsl(var(--brand-yellow)); border-color: hsl(var(--brand-yellow));
+  color: #1c1c1c !important; -webkit-text-fill-color: #1c1c1c !important; box-shadow: none;
 }
-#root main > section[class*="h-[92vh]"] .btn-primary-premium:hover {
-  background: hsl(var(--brand-orange));
-  border-color: hsl(var(--brand-orange));
+#root main > section[class*="h-[92vh]"] .btn-primary-premium:hover { background: hsl(var(--brand-orange)); border-color: hsl(var(--brand-orange)); }
+#root main > section[class*="h-[92vh]"] .btn-primary-premium + a {
+  background: hsl(var(--card)); border-color: hsl(var(--brand-charcoal)); color: hsl(var(--brand-charcoal));
 }
+#root main > section[class*="h-[92vh]"] .btn-primary-premium + a:hover { background: hsl(var(--brand-cream)); }
 #root main > section[class*="h-[92vh]"] span.inline-flex.rounded-full {
-  background: hsl(var(--brand-yellow)) !important;
-  color: #1c1c1c !important;
-  -webkit-text-fill-color: #1c1c1c !important;
-  box-shadow: none !important;
+  background: hsl(var(--brand-yellow)) !important; color: #1c1c1c !important;
+  -webkit-text-fill-color: #1c1c1c !important; box-shadow: none !important;
 }
-#root main > section[class*="h-[92vh]"] button[aria-label^="Go to slide"].bg-secondary {
-  background: hsl(var(--brand-orange));
-  box-shadow: none;
-  animation: none;
+#root main > section[class*="h-[92vh]"] > button {
+  bottom: 122px; background: hsl(var(--card)); border: 1px solid hsl(var(--border));
+  color: hsl(var(--brand-charcoal));
 }
-/* Highlight words in slider headlines read orange... */
-#root main > section[class*="h-[92vh]"] h1.font-heading.text-white .text-gradient-warm:not(.slider-highlight-yellow) {
-  color: hsl(var(--brand-orange)) !important;
-  -webkit-text-fill-color: hsl(var(--brand-orange)) !important;
+#root main > section[class*="h-[92vh]"] > button:hover { background: hsl(var(--brand-yellow)); }
+#root main > section[class*="h-[92vh]"] > div[class*="bottom-28"] { bottom: 140px; }
+#root main > section[class*="h-[92vh]"] > div[class*="bottom-28"] > button { background: hsl(var(--brand-charcoal) / .22) !important; box-shadow: none; animation: none; }
+#root main > section[class*="h-[92vh]"] > div[class*="bottom-28"] > button.bg-secondary { background: hsl(var(--brand-orange)) !important; }
+#root main > section[class*="h-[92vh]"] > .bottom-0 {
+  background: hsl(var(--card) / .94); border-top: 1px solid hsl(var(--border));
 }
-/* ...except the three requested ones, which stay bright yellow. */
-#root main > section[class*="h-[92vh]"] h1.font-heading.text-white .slider-highlight-yellow {
-  color: hsl(var(--brand-yellow)) !important;
-  -webkit-text-fill-color: hsl(var(--brand-yellow)) !important;
+#root main > section[class*="h-[92vh]"] > .bottom-0 .font-heading { color: hsl(var(--brand-charcoal)); }
+#root main > section[class*="h-[92vh]"] > .bottom-0 .group:hover .font-heading { color: hsl(var(--brand-orange-ink)); }
+#root main > section[class*="h-[92vh]"] > .bottom-0 .text-sm { color: hsl(var(--muted-foreground)); }
+@media (max-width: 639px) {
+  #root main > section[class*="h-[92vh]"] { height: auto; min-height: 900px; max-height: none; }
+  #root main > section[class*="h-[92vh]"] > .relative.z-10 { padding-top: 96px; padding-bottom: 190px; }
+  #root main > section[class*="h-[92vh]"] > .absolute.inset-0 > [class*="from-primary/95"] { background: hsl(var(--brand-cream-light) / .94); }
 }
