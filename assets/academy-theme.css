@@ -308,3 +308,8 @@
   box-shadow: none;
   animation: none;
 }
+/* The three requested headline highlights; all other slider wording stays white. */
+#root main > section[class*="h-[92vh]"] h1.font-heading.text-white .slider-highlight-yellow {
+  color: hsl(var(--brand-yellow)) !important;
+  -webkit-text-fill-color: hsl(var(--brand-yellow)) !important;
+}
