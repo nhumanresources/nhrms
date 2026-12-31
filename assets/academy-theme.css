@@ -265,11 +265,9 @@
   -webkit-text-fill-color: #000 !important;
 }
 
-/* Homepage slider only: white wording, charcoal backdrop, restrained gold
-   buttons and badges. Keep the Academy palette elsewhere unchanged. */
+/* Homepage slider: black, yellow and orange. White wording on the black
+   backdrop, bright yellow buttons and badges, orange highlight words. */
 #root main > section[class*="h-[92vh]"] {
-  --secondary: 44.571429 86.419753% 61.764706%;
-  --accent: 44.571429 86.419753% 61.764706%;
   background-color: hsl(var(--brand-charcoal));
 }
 #root main > section[class*="h-[92vh]"] h1.font-heading.text-white,
@@ -288,28 +286,33 @@
   opacity: 0;
 }
 #root main > section[class*="h-[92vh]"] .btn-primary-premium {
-  background: #f2c94c;
-  border-color: #f2c94c;
+  background: hsl(var(--brand-yellow));
+  border-color: hsl(var(--brand-yellow));
   color: #1c1c1c !important;
   -webkit-text-fill-color: #1c1c1c !important;
   box-shadow: none;
 }
 #root main > section[class*="h-[92vh]"] .btn-primary-premium:hover {
-  background: #e8bd3e;
-  border-color: #e8bd3e;
+  background: hsl(var(--brand-orange));
+  border-color: hsl(var(--brand-orange));
 }
 #root main > section[class*="h-[92vh]"] span.inline-flex.rounded-full {
-  background: #f2c94c !important;
+  background: hsl(var(--brand-yellow)) !important;
   color: #1c1c1c !important;
   -webkit-text-fill-color: #1c1c1c !important;
   box-shadow: none !important;
 }
 #root main > section[class*="h-[92vh]"] button[aria-label^="Go to slide"].bg-secondary {
-  background: #fff;
+  background: hsl(var(--brand-orange));
   box-shadow: none;
   animation: none;
 }
-/* The three requested headline highlights; all other slider wording stays white. */
+/* Highlight words in slider headlines read orange... */
+#root main > section[class*="h-[92vh]"] h1.font-heading.text-white .text-gradient-warm:not(.slider-highlight-yellow) {
+  color: hsl(var(--brand-orange)) !important;
+  -webkit-text-fill-color: hsl(var(--brand-orange)) !important;
+}
+/* ...except the three requested ones, which stay bright yellow. */
 #root main > section[class*="h-[92vh]"] h1.font-heading.text-white .slider-highlight-yellow {
   color: hsl(var(--brand-yellow)) !important;
   -webkit-text-fill-color: hsl(var(--brand-yellow)) !important;
