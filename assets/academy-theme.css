@@ -263,3 +263,48 @@
   color: #000 !important;
   -webkit-text-fill-color: #000 !important;
 }
+
+/* Homepage slider only: white wording, charcoal backdrop, restrained gold
+   buttons and badges. Keep the Academy palette elsewhere unchanged. */
+#root main > section[class*="h-[92vh]"] {
+  --secondary: 44.571429 86.419753% 61.764706%;
+  --accent: 44.571429 86.419753% 61.764706%;
+  background-color: hsl(var(--brand-charcoal));
+}
+#root main > section[class*="h-[92vh]"] h1.font-heading.text-white,
+#root main > section[class*="h-[92vh]"] h1 *,
+#root main > section[class*="h-[92vh]"] .text-secondary,
+#root main > section[class*="h-[92vh]"] .text-gradient-warm,
+#root main > section[class*="h-[92vh]"] .text-gradient,
+#root main > section[class*="h-[92vh]"] .group:hover .group-hover\:text-secondary {
+  color: #fff !important;
+  -webkit-text-fill-color: #fff !important;
+  background-image: none !important;
+  filter: none !important;
+  text-shadow: none !important;
+}
+#root main > section[class*="h-[92vh]"] [class*="from-secondary/20"] {
+  opacity: 0;
+}
+#root main > section[class*="h-[92vh]"] .btn-primary-premium {
+  background: #f2c94c;
+  border-color: #f2c94c;
+  color: #1c1c1c !important;
+  -webkit-text-fill-color: #1c1c1c !important;
+  box-shadow: none;
+}
+#root main > section[class*="h-[92vh]"] .btn-primary-premium:hover {
+  background: #e8bd3e;
+  border-color: #e8bd3e;
+}
+#root main > section[class*="h-[92vh]"] span.inline-flex.rounded-full {
+  background: #f2c94c !important;
+  color: #1c1c1c !important;
+  -webkit-text-fill-color: #1c1c1c !important;
+  box-shadow: none !important;
+}
+#root main > section[class*="h-[92vh]"] button[aria-label^="Go to slide"].bg-secondary {
+  background: #fff;
+  box-shadow: none;
+  animation: none;
+}
