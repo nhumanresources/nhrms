@@ -1,5 +1,15 @@
 # Roadmap
 
+## 2027 revamp (Dec 31, 2026)
+- [x] Homepage opens with the 2027 "People. Systems. Success." slide leading to the Free HR Compliance Audit; EPF briefing moved to slide 4.
+- [x] Top menu reduced to five items: Career Edge folded into Learning & Careers; "Research" became "Resources" with a Free Resources section.
+- [x] Sitemap expanded from 7 to 54 public pages (verified each opens).
+- [x] Phone-menu links no longer turn faint when the menu is open.
+- [x] Readability pass on 14 key pages (desktop + tablet): fixed the invisible heading on the Free HR Compliance Audit page, footer/dark-band text flipping dark-on-dark, and corrected text blinking back.
+- [ ] /careers shows the 404 page and /academy/apply-summer-2026 is a past (May 2026) intake: decide with user whether to redirect or retire.
+- [ ] Case studies and industry pages: BLOCKED on real client results from user (see audit section below).
+- [ ] Connect Google Search Console for nhrms.com and submit the sitemap after publishing (user action).
+
 ## Academy-aligned website revamp (Dec 28, 2026)
 - [x] Apply the yellow, cream, charcoal and white palette to the main site and Connect, EPF advisory and Maharashtra wages pages.
 - [x] Keep Scout Lite, content, forms and integrations unchanged.

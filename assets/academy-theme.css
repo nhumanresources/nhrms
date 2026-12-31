@@ -225,19 +225,20 @@
 /* Legibility layer. academy-theme.js measures the colour actually rendered
    behind each piece of text and tags only the text that fails contrast there.
    Accent wording on a dark panel turns bright yellow; everything else takes a
-   colour that reads against its own backdrop. */
-#root [data-accent="dark"] {
+   colour that reads against its own backdrop. The doubled #root lets a measured
+   result outrank the section-level guesses (dark banners, slider) below. */
+#root#root [data-accent="dark"] {
   color: hsl(var(--brand-on-dark)) !important;
   -webkit-text-fill-color: currentColor !important;
 }
-#root [data-accent="light"] {
+#root#root [data-accent="light"] {
   color: hsl(var(--brand-charcoal)) !important;
   -webkit-text-fill-color: currentColor !important;
 }
-#root [data-accent="dark"].text-secondary,
-#root [data-accent="dark"].text-gradient-warm,
-#root [data-accent="dark"].text-gradient,
-#root [data-accent="dark"] :is(.text-secondary, .text-gradient-warm, .text-gradient) {
+#root#root [data-accent="dark"].text-secondary,
+#root#root [data-accent="dark"].text-gradient-warm,
+#root#root [data-accent="dark"].text-gradient,
+#root#root [data-accent="dark"] :is(.text-secondary, .text-gradient-warm, .text-gradient) {
   color: hsl(var(--brand-yellow)) !important;
   -webkit-text-fill-color: currentColor !important;
 }

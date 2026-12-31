@@ -59,8 +59,19 @@
       var s = stack[i];
       if (s !== el && el.contains(s)) continue;
       var sc = getComputedStyle(s);
-      var c = colorsIn(sc.backgroundColor)[0] || colorsIn(sc.backgroundImage)[0];
-      if (!c) continue;
+      var c = colorsIn(sc.backgroundColor)[0];
+      if (!c || c[3] === 0) {
+        /* A gradient-only panel (the footer, dark call-to-action bands) has a
+           transparent background colour: read the average of its gradient. */
+        var g = colorsIn(sc.backgroundImage);
+        if (!g.length) continue;
+        c = [0, 0, 0, 0];
+        for (var k = 0; k < g.length; k++) {
+          c[0] += g[k][0] / g.length; c[1] += g[k][1] / g.length;
+          c[2] += g[k][2] / g.length; c[3] += g[k][3] / g.length;
+        }
+        if (c[3] === 0) continue;
+      }
       acc[0] = c[0] * c[3] + acc[0] * (1 - c[3]);
       acc[1] = c[1] * c[3] + acc[1] * (1 - c[3]);
       acc[2] = c[2] * c[3] + acc[2] * (1 - c[3]);
@@ -72,24 +83,41 @@
 
   function tag() {
     var els = document.querySelectorAll('#root *');
+    var again = false;
     for (var i = 0; i < els.length; i++) {
       var el = els[i];
       if (SKIP[el.tagName]) continue;
       if (!hasDirectText(el)) continue;
 
+      /* The top menu and its phone drawer carry their own explicit colours;
+         its translucent panel over the slider misreads as a dark backdrop. */
+      if (el.closest('nav.fixed')) {
+        if (el.hasAttribute('data-accent')) el.removeAttribute('data-accent');
+        continue;
+      }
+
       var back = backdropOf(el);
       if (!back) continue;
+
+      var want = luminance(back) < DARK_LIMIT ? 'dark' : 'light';
+      var current = el.getAttribute('data-accent');
+      if (current) {
+        /* Already corrected for this kind of backdrop: keep it. Re-measuring the
+           corrected colour would pass, untag it and make the text blink away. */
+        if (current === want) continue;
+        el.removeAttribute('data-accent');
+        again = true;
+        continue;
+      }
 
       var cs = getComputedStyle(el);
       var fg = colorsIn(cs.color)[0];
       if (!fg) continue;
 
-      if (contrast(fg, back) >= MIN_CONTRAST) {
-        if (el.hasAttribute('data-accent')) el.removeAttribute('data-accent');
-        continue;
-      }
-      el.setAttribute('data-accent', luminance(back) < DARK_LIMIT ? 'dark' : 'light');
+      if (contrast(fg, back) >= MIN_CONTRAST) continue;
+      el.setAttribute('data-accent', want);
     }
+    if (again) setTimeout(schedule, 60);
   }
 
   var queued = false;
