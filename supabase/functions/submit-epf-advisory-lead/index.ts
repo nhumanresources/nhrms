@@ -1,4 +1,4 @@
-import { createClient } from "npm:@supabase/supabase-js@2";
+import { createClient, type SupabaseClient } from "npm:@supabase/supabase-js@2";
 import { corsHeaders as baseCors } from "npm:@supabase/supabase-js@2/cors";
 // Allow the admin page to send the maintenance key header.
 const corsHeaders = { ...baseCors, "Access-Control-Allow-Headers": `${baseCors["Access-Control-Allow-Headers"]}, x-maintenance-key` };
@@ -430,7 +430,7 @@ async function campaignsApi(endpoint: string, params: URLSearchParams, retry = t
 
 // Admin-only (maintenance key). dryRun creates the campaign without sending;
 // with confirm:true the campaign is created AND sent to the whole list.
-async function handleSendCampaign(req: Request, serviceClient: ReturnType<typeof createClient>, payload: any) {
+async function handleSendCampaign(req: Request, serviceClient: SupabaseClient<any>, payload: any) {
   if (!(await hasMaintenanceKey(req, serviceClient))) return jsonResponse({ error: "Forbidden" }, 403);
   const scopes = await checkZohoScopes(serviceClient).catch(() => null);
   const scopeMsg = scopeError(scopes, "campaign_send");
@@ -478,7 +478,7 @@ function scopeSatisfied(granted: string[], required: string) {
 }
 
 // Returns null when the granted scope is unknown (token from ZOHO_REFRESH_TOKEN secret).
-async function checkZohoScopes(serviceClient: ReturnType<typeof createClient>) {
+async function checkZohoScopes(serviceClient: SupabaseClient<any>) {
   const { data } = await serviceClient.from("zoho_oauth_state").select("scope").eq("id", "default").maybeSingle();
   if (!data?.scope) return null;
   const granted = String(data.scope).split(/[\s,]+/).filter(Boolean);
@@ -497,7 +497,7 @@ function scopeError(scopes: Awaited<ReturnType<typeof checkZohoScopes>>, step: s
 
 // Runs every integration step that isn't already "synced". Each step is
 // independent and non-fatal; results are written per step to the lead row.
-async function runIntegrations(serviceClient: ReturnType<typeof createClient>, row: LeadRow) {
+async function runIntegrations(serviceClient: SupabaseClient<any>, row: LeadRow) {
   const now = () => new Date().toISOString();
   const update: Record<string, unknown> = {};
   const missing = missingZohoSecrets();
@@ -588,7 +588,7 @@ async function runIntegrations(serviceClient: ReturnType<typeof createClient>, r
 const LEAD_COLUMNS =
   "id, full_name, phone, organisation_name, email, crm_account_id, crm_record_id, bigin_contact_status, bigin_deal_status, campaigns_status";
 
-async function createDownloadUrl(serviceClient: ReturnType<typeof createClient>) {
+async function createDownloadUrl(serviceClient: SupabaseClient<any>) {
   const { data, error } = await serviceClient.storage
     .from(ADVISORY_BUCKET)
     .createSignedUrl(ADVISORY_PATH, 600);
@@ -596,7 +596,7 @@ async function createDownloadUrl(serviceClient: ReturnType<typeof createClient>)
   return data.signedUrl;
 }
 
-async function hasMaintenanceKey(req: Request, serviceClient: ReturnType<typeof createClient>) {
+async function hasMaintenanceKey(req: Request, serviceClient: SupabaseClient<any>) {
   const key = req.headers.get("x-maintenance-key");
   if (!key) return false;
   const { data } = await serviceClient.from("ops_keys").select("key_hash").eq("name", "epf_maintenance").maybeSingle();
@@ -605,7 +605,7 @@ async function hasMaintenanceKey(req: Request, serviceClient: ReturnType<typeof 
 
 // Health check (maintenance key only): reports missing secret NAMES, token
 // scope, Bigin org name and per-step lead counts. Never returns secret values.
-async function handleHealth(req: Request, serviceClient: ReturnType<typeof createClient>) {
+async function handleHealth(req: Request, serviceClient: SupabaseClient<any>) {
   if (!(await hasMaintenanceKey(req, serviceClient))) return jsonResponse({ error: "Forbidden" }, 403);
   const all = [...REQUIRED_ZOHO_SECRETS, "ZOHO_CAMPAIGNS_API_DOMAIN", "ZOHO_CAMPAIGNS_LIST_KEY", "ZOHO_GRANT_CODE"];
   const report: Record<string, unknown> = { missingSecrets: all.filter((n) => !Deno.env.get(n)) };
@@ -629,7 +629,7 @@ async function handleHealth(req: Request, serviceClient: ReturnType<typeof creat
 // "Retry failed integrations": admin-only. Re-runs only the steps that are not
 // yet synced for each lead (or a single lead when leadId is given).
 // Admin guard: maintenance key, or a signed-in user with the admin role.
-async function requireAdmin(req: Request, serviceClient: ReturnType<typeof createClient>): Promise<Response | null> {
+async function requireAdmin(req: Request, serviceClient: SupabaseClient<any>): Promise<Response | null> {
   if (await hasMaintenanceKey(req, serviceClient)) return null;
   const userClient = createClient(requireEnv("SUPABASE_URL"), requireEnv("SUPABASE_ANON_KEY"), {
     global: { headers: { Authorization: req.headers.get("Authorization") ?? "" } },
@@ -642,7 +642,7 @@ async function requireAdmin(req: Request, serviceClient: ReturnType<typeof creat
 }
 
 // Admin scope check: lists the Zoho permissions each sync step needs and which are missing.
-async function handleScopeCheck(req: Request, serviceClient: ReturnType<typeof createClient>) {
+async function handleScopeCheck(req: Request, serviceClient: SupabaseClient<any>) {
   const denied = await requireAdmin(req, serviceClient);
   if (denied) return denied;
   const scopes = await checkZohoScopes(serviceClient);
@@ -660,7 +660,7 @@ async function handleScopeCheck(req: Request, serviceClient: ReturnType<typeof c
   });
 }
 
-async function handleRetry(req: Request, serviceClient: ReturnType<typeof createClient>, leadId?: string) {
+async function handleRetry(req: Request, serviceClient: SupabaseClient<any>, leadId?: string) {
   const denied = await requireAdmin(req, serviceClient);
   if (denied) return denied;
 

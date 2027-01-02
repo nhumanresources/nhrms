@@ -1,4 +1,4 @@
-import { createClient } from "npm:@supabase/supabase-js@2";
+import { createClient, type SupabaseClient } from "npm:@supabase/supabase-js@2";
 import { corsHeaders } from "npm:@supabase/supabase-js@2/cors";
 import { z } from "npm:zod@3.24.2";
 
@@ -68,7 +68,7 @@ async function bigin(path: string, body: unknown, retry = true): Promise<any> {
 }
 const recId = (r: any) => r?.data?.[0]?.details?.id as string | undefined;
 
-async function syncToBigin(sb: ReturnType<typeof createClient>, rowId: string, l: z.infer<typeof Schema>) {
+async function syncToBigin(sb: SupabaseClient<any>, rowId: string, l: z.infer<typeof Schema>) {
   try {
     const svc = SERVICES[l.service];
     const [first, ...rest] = l.fullName.split(/\s+/);
