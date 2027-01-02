@@ -1,30 +1,18 @@
 import { supabase } from '@/integrations/supabase/client';
 import type { Job } from './matching';
 
-/** Open roles posted by nHRMS (the jobs table). */
+/**
+ * Open roles from the nHRMS careers site (Zoho Recruit, jobs.nhrms.com), read by
+ * the nhrms-openings function. Each one links to its Zoho Recruit apply page.
+ */
 export async function fetchNhrmsJobs(): Promise<Job[]> {
-  const { data, error } = await supabase
-    .from('jobs')
-    .select('*')
-    .eq('is_active', true)
-    .order('created_at', { ascending: false })
-    .limit(200);
+  const { data, error } = await supabase.functions.invoke('nhrms-openings', { method: 'GET' });
   if (error) throw error;
-  return (data ?? []).map((j) => ({
-    id: j.id,
-    source: 'nhrms' as const,
-    title: j.title,
-    company: 'nHRMS',
-    location: j.location,
-    remote: /remote/i.test(j.location),
-    url: '',
-    description: [j.description, ...(j.responsibilities ?? []), ...(j.qualifications ?? [])].filter(Boolean).join('\n'),
-    salary: j.salary_range ?? '',
-    postedAt: (j.created_at ?? '').slice(0, 10),
-    tags: [],
-    questions: (j as { screening_questions?: string[] }).screening_questions ?? [],
-  }));
+  return ((data as { jobs?: Job[] })?.jobs ?? []).filter((j) => j.title && j.url);
 }
+
+/** True for openings that are applied to on jobs.nhrms.com rather than here. */
+export const appliesOnCareersSite = (j: Job) => j.source === 'nhrms' && Boolean(j.url);
 
 /** Public listings (Remotive, Arbeitnow) through the resume-jobs function. */
 export async function fetchFeedJobs(search = ''): Promise<Job[]> {

@@ -9,8 +9,8 @@ built into the `/resume-builder` folder at the repo root. Both are served as pla
 | URL | What it is |
 | --- | --- |
 | `/resume-builder/` | Editor with live A4 preview, resume checker, 5 templates, downloads (PDF, Word, LaTeX, text, backup), import from PDF/Word/text |
-| `/resume-builder/jobs/` | nHRMS openings and remote job-board roles ranked against the resume; tailored copies |
-| `/resume-builder/apply/?job=<id>` | Apply to an nHRMS job with the resume and screening answers (sign-in required) |
+| `/resume-builder/jobs/` | Live nHRMS openings from jobs.nhrms.com (Zoho Recruit) and remote job-board roles, ranked against the resume; tailored copies. nHRMS openings are applied to on jobs.nhrms.com |
+| `/resume-builder/apply/?job=<id>` | In-site apply for roles in the website's own `jobs` table (not used for Zoho Recruit openings) |
 | `/resume-builder/applications/` | What the signed-in person has sent |
 | `/resume-builder/recruiter/` | Recruiter inbox, admins only |
 | `/resume-builder/sign-in/` | Sign in or create an account (same Supabase accounts as the main site) |
@@ -33,8 +33,11 @@ Supabase URL and public key from the `.env` file at the repo root.
 1. **Database:** apply `supabase/migrations/20261209090000_resume_builder.sql`. It adds
    `resume_profiles`, `jobs.screening_questions`, and applicant columns on `job_applications`,
    with row-level security so people only see their own data.
-2. **Functions:** deploy `resume-jobs` (public job feed from Remotive and Arbeitnow) and
-   `resume-ai` (AI import and tailoring, signed-in users only).
+2. **Functions:** deploy `nhrms-openings` (live openings read from the public Zoho Recruit
+   careers page at jobs.nhrms.com, cached 15 minutes, no Zoho login needed), `resume-jobs`
+   (public job feed from Remotive and Arbeitnow) and `resume-ai` (AI import and tailoring,
+   signed-in users only). Test the openings parser with
+   `deno test --allow-read --allow-env supabase/functions/nhrms-openings/parse_test.ts`.
 3. **AI key (optional):** set the `ANTHROPIC_API_KEY` secret for Supabase functions. Without it,
    import and tailoring use the on-device reader, which is less accurate.
 4. **Recruiters:** give hiring staff the `admin` role in `user_roles`:

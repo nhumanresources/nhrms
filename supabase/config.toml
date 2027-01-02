@@ -4,3 +4,6 @@ verify_jwt = false
 
 [functions.resume-ai]
 verify_jwt = true
+
+[functions.nhrms-openings]
+verify_jwt = false

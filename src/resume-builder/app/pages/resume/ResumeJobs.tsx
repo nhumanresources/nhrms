@@ -6,11 +6,12 @@ import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Skeleton } from '@/components/ui/skeleton';
-import { ExternalLink, Loader2, MapPin, Search, Sparkles, Wand2 } from 'lucide-react';
+import { Download, ExternalLink, Loader2, MapPin, Search, Sparkles, Wand2 } from 'lucide-react';
 import { toast } from 'sonner';
 import { useResumeStore } from '@/components/resume/ResumeStore';
 import { rankJobs, topGaps, type Job, type JobMatch } from '@/lib/resume/matching';
-import { fetchFeedJobs, fetchNhrmsJobs } from '@/lib/resume/jobs';
+import { appliesOnCareersSite, fetchFeedJobs, fetchNhrmsJobs } from '@/lib/resume/jobs';
+import { download, fileBase, toDocx } from '@/lib/resume/export';
 import { displaySkill } from '@/lib/resume/skills';
 import { tailorResume } from '@/lib/resume/ai';
 import { cn } from '@/lib/utils';
@@ -24,6 +25,7 @@ export default function ResumeJobs() {
   const [nhrms, setNhrms] = useState<Job[] | null>(null);
   const [feed, setFeed] = useState<Job[] | null>(null);
   const [feedError, setFeedError] = useState(false);
+  const [nhrmsError, setNhrmsError] = useState(false);
   const [query, setQuery] = useState('');
   const [source, setSource] = useState<SourceFilter>('all');
   const [selectedId, setSelectedId] = useState<string | null>(null);
@@ -33,7 +35,10 @@ export default function ResumeJobs() {
   useEffect(() => {
     fetchNhrmsJobs()
       .then(setNhrms)
-      .catch(() => setNhrms([]));
+      .catch(() => {
+        setNhrms([]);
+        setNhrmsError(true);
+      });
     fetchFeedJobs()
       .then(setFeed)
       .catch(() => {
@@ -90,6 +95,14 @@ export default function ResumeJobs() {
     }
   };
 
+  const downloadWord = async () => {
+    try {
+      download(`${fileBase(active)}.docx`, await toDocx(active));
+    } catch {
+      toast.error('The Word file could not be made. Try the Download menu on the Resume tab.');
+    }
+  };
+
   const hasProfile = active.skills.some((g) => g.items.length) || active.experience.length > 0;
 
   return (
@@ -128,6 +141,12 @@ export default function ResumeJobs() {
           </div>
         )}
         {feedError && <p className="mb-3 text-xs text-muted-foreground">Public job boards could not be reached just now; showing nHRMS roles only.</p>}
+        {nhrmsError && (
+          <p className="mb-3 text-xs text-muted-foreground">
+            nHRMS openings could not be loaded just now. You can still browse them on{' '}
+            <a href="https://jobs.nhrms.com/jobs/Careers" target="_blank" rel="noopener noreferrer" className="underline">jobs.nhrms.com</a>.
+          </p>
+        )}
 
         {gaps.length > 0 && (
           <div className="mb-4 rounded-lg border bg-background p-3">
@@ -159,6 +178,9 @@ export default function ResumeJobs() {
                 </li>
               ))}
             {!loading && visible.length === 0 && <li className="rounded-lg border bg-background p-6 text-center text-sm text-muted-foreground">No roles match these filters.</li>}
+            {visible.length > 80 && (
+              <li className="px-1 text-xs text-muted-foreground">Showing the best 80 of {visible.length} roles. Use the filter to narrow them down.</li>
+            )}
             {visible.slice(0, 80).map((m) => (
               <li key={m.job.id} id={`job-${m.job.id}`}>
                 <button
@@ -213,7 +235,18 @@ export default function ResumeJobs() {
                   ))}
                 </ul>
                 <div className="mt-3 flex flex-wrap gap-2">
-                  {selected.job.source === 'nhrms' ? (
+                  {appliesOnCareersSite(selected.job) ? (
+                    <>
+                      <Button asChild>
+                        <a href={selected.job.url} target="_blank" rel="noopener noreferrer" data-testid="apply-careers">
+                          Apply on nHRMS careers <ExternalLink className="ml-1 h-4 w-4" />
+                        </a>
+                      </Button>
+                      <Button variant="outline" onClick={() => void downloadWord()} data-testid="download-word">
+                        <Download className="mr-2 h-4 w-4" /> Download resume (Word)
+                      </Button>
+                    </>
+                  ) : selected.job.source === 'nhrms' ? (
                     <Button asChild>
                       <Link to={R.apply(selected.job.id)}>Apply with this resume</Link>
                     </Button>
@@ -231,12 +264,17 @@ export default function ResumeJobs() {
                     Make a tailored copy
                   </Button>
                 </div>
+                {appliesOnCareersSite(selected.job) && (
+                  <p className="mt-2 text-xs text-muted-foreground" data-testid="careers-hint">
+                    The application form on jobs.nhrms.com asks for your resume file. Download it here first, or make a tailored copy for this role and download that.
+                  </p>
+                )}
                 <p className="mt-1 text-xs text-muted-foreground">
                   The tailored copy {signedIn ? 'rephrases your own lines toward this job with AI' : 'puts your most relevant skills and lines first'}. Your original stays as it is.
                 </p>
                 <div className="mt-4 max-h-[50vh] overflow-y-auto whitespace-pre-line border-t pt-3 text-sm text-muted-foreground">{selected.job.description || 'No description provided.'}</div>
                 <p className="mt-2 text-xs text-muted-foreground">
-                  Source: {selected.job.source === 'nhrms' ? 'nHRMS' : selected.job.source === 'remotive' ? 'Remotive' : 'Arbeitnow'}
+                  Source: {appliesOnCareersSite(selected.job) ? 'nHRMS careers (jobs.nhrms.com)' : selected.job.source === 'nhrms' ? 'nHRMS' : selected.job.source === 'remotive' ? 'Remotive' : 'Arbeitnow'}
                   {selected.job.postedAt ? ` · posted ${selected.job.postedAt}` : ''}
                 </p>
               </div>
