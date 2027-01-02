@@ -1,0 +1,36 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Matches the live nhrms.com look: cream panels, charcoal text, yellow buttons, orange accents. */
+@layer base {
+  :root {
+    --background: 45 100% 98%;
+    --foreground: 0 0% 11%;
+    --card: 0 0% 100%;
+    --card-foreground: 0 0% 11%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 0 0% 11%;
+    --primary: 0 0% 11%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 43.6 100% 91.4%;
+    --secondary-foreground: 0 0% 11%;
+    --accent: 49.9 100% 50%;
+    --accent-foreground: 0 0% 11%;
+    --muted: 43.6 100% 91.4%;
+    --muted-foreground: 210 13.7% 40%;
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 42 26% 83%;
+    --input: 42 26% 83%;
+    --ring: 0 0% 11%;
+    --radius: 0.625rem;
+    --brand-yellow: 49.9 100% 50%;
+    --brand-cream: 43.6 100% 91.4%;
+    --brand-cream-light: 46 100% 94.1%;
+    --brand-orange: 29.5 100% 49%;
+  }
+  * { @apply border-border; }
+  body { @apply bg-background text-foreground font-sans antialiased; }
+  h1, h2, h3, h4 { @apply font-heading; }
+}

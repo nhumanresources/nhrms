@@ -4,6 +4,14 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <script>
+      (function () {
+        var path = window.location.pathname.replace(/\/+$/, "") || "/";
+        if (path === "/academy") {
+          window.location.replace("https://academy.rytadvisory.com" + window.location.search + window.location.hash);
+        }
+      })();
+    </script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
@@ -11,10 +19,11 @@
     <meta name="description" content="Strategic HR consulting that delivers measurable results through people expertise, systematic processes, and proven success for modern organizations." />
     <meta name="author" content="nHRMS" />
     <meta name="keywords" content="HR Consulting, Strategic HR, Talent Acquisition, Executive Search, HR Technology, HR Advisory" />
+    <meta name="google-site-verification" content="f30vxNw5xrS0sAG-UAlpuSbFNbhneloaRO-HCzomV5c" />
 
     <!-- Open Graph / Facebook -->
     <meta property="og:type" content="website" />
-    <meta property="og:url" content="https://nhrms.com" />
+    <meta property="og:url" content="https://nhrms.com/" />
     <meta property="og:title" content="nHRMS | People. Systems. Success." />
     <meta property="og:description" content="Strategic HR consulting that delivers measurable results through people expertise, systematic processes, and proven success." />
     <meta property="og:image" content="https://nhrms.com/opengraph-image.png" />
@@ -27,14 +36,41 @@
     <meta name="twitter:image" content="https://nhrms.com/twitter-image.png" />
     
     <!-- Canonical URL -->
-    <link rel="canonical" href="https://nhrms.com" />
+    <link rel="canonical" href="https://nhrms.com/" />
     <link rel="icon" href="/favicon.png" type="image/png" />
+
+    <!-- Structured Data -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Organization",
+        "name": "nHRMS",
+        "legalName": "nurturing Human Resources & Management Systems",
+        "url": "https://nhrms.com/",
+        "logo": "https://nhrms.com/favicon.png",
+        "description": "Boutique HR systems integrator delivering strategic HR consulting, executive search, talent acquisition, HR technology and compliance for modern organizations.",
+        "parentOrganization": { "@type": "Organization", "name": "RYT Group" },
+        "sameAs": ["https://nhrms.com/", "https://nhrms.lovable.app/"]
+      }
+    </script>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "WebSite",
+        "name": "nHRMS",
+        "url": "https://nhrms.com/",
+        "description": "Strategic HR consulting that delivers measurable results through people expertise, systematic processes, and proven success."
+      }
+    </script>
+    <script type="module" crossorigin src="/assets/index-DiA9TnOx.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/index-BxcPEd0Y.css">
+    <link rel="stylesheet" href="/assets/academy-theme.css">
+    <script src="/assets/academy-theme.js" defer></script>
   </head>
 
   <body>
     <div id="root"></div>
     <!-- IMPORTANT: DO NOT REMOVE THIS SCRIPT TAG OR THIS VERY COMMENT! -->
     <script src="https://cdn.gpteng.co/gptengineer.js" type="module"></script>
-    <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

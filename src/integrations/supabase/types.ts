@@ -49,6 +49,7 @@ export type Database = {
           user_agent: string | null
           why_programme: string | null
         }
+        ComputedFields: never
         Insert: {
           city: string
           cohort?: string
@@ -119,10 +120,78 @@ export type Database = {
         }
         Relationships: []
       }
+      connect_leads: {
+        Row: {
+          bigin_contact_id: string | null
+          bigin_deal_id: string | null
+          bigin_sync_error: string | null
+          company: string
+          company_size: string | null
+          consent: boolean
+          created_at: string
+          designation: string | null
+          email: string
+          full_name: string
+          id: string
+          ip_address: string | null
+          message: string | null
+          mobile: string
+          referrer: string | null
+          service: string
+          utm_campaign: string | null
+          utm_content: string | null
+          utm_medium: string | null
+          utm_source: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          bigin_contact_id?: string | null
+          bigin_deal_id?: string | null
+          bigin_sync_error?: string | null
+          company: string
+          company_size?: string | null
+          consent?: boolean
+          created_at?: string
+          designation?: string | null
+          email: string
+          full_name: string
+          id?: string
+          ip_address?: string | null
+          message?: string | null
+          mobile: string
+          referrer?: string | null
+          service: string
+          utm_campaign?: string | null
+          utm_content?: string | null
+          utm_medium?: string | null
+          utm_source?: string | null
+        }
+        Update: {
+          bigin_contact_id?: string | null
+          bigin_deal_id?: string | null
+          bigin_sync_error?: string | null
+          company?: string
+          company_size?: string | null
+          consent?: boolean
+          created_at?: string
+          designation?: string | null
+          email?: string
+          full_name?: string
+          id?: string
+          ip_address?: string | null
+          message?: string | null
+          mobile?: string
+          referrer?: string | null
+          service?: string
+          utm_campaign?: string | null
+          utm_content?: string | null
+          utm_medium?: string | null
+          utm_source?: string | null
+        }
+        Relationships: []
+      }
       job_applications: {
         Row: {
-          answers: Json | null
-          applicant_user_id: string | null
           cover_letter: string | null
           created_at: string
           email: string
@@ -131,15 +200,11 @@ export type Database = {
           linkedin_url: string | null
           name: string
           phone: string
-          profile_snapshot: Json | null
-          resume_profile_id: string | null
           resume_url: string | null
-          source: string
           status: string
         }
+        ComputedFields: never
         Insert: {
-          answers?: Json | null
-          applicant_user_id?: string | null
           cover_letter?: string | null
           created_at?: string
           email: string
@@ -148,15 +213,10 @@ export type Database = {
           linkedin_url?: string | null
           name: string
           phone: string
-          profile_snapshot?: Json | null
-          resume_profile_id?: string | null
           resume_url?: string | null
-          source?: string
           status?: string
         }
         Update: {
-          answers?: Json | null
-          applicant_user_id?: string | null
           cover_letter?: string | null
           created_at?: string
           email?: string
@@ -165,10 +225,7 @@ export type Database = {
           linkedin_url?: string | null
           name?: string
           phone?: string
-          profile_snapshot?: Json | null
-          resume_profile_id?: string | null
           resume_url?: string | null
-          source?: string
           status?: string
         }
         Relationships: [
@@ -193,10 +250,10 @@ export type Database = {
           qualifications: string[]
           responsibilities: string[]
           salary_range: string | null
-          screening_questions: string[]
           title: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           department: string
@@ -208,7 +265,6 @@ export type Database = {
           qualifications?: string[]
           responsibilities?: string[]
           salary_range?: string | null
-          screening_questions?: string[]
           title: string
           updated_at?: string
         }
@@ -223,7 +279,6 @@ export type Database = {
           qualifications?: string[]
           responsibilities?: string[]
           salary_range?: string | null
-          screening_questions?: string[]
           title?: string
           updated_at?: string
         }
@@ -242,6 +297,7 @@ export type Database = {
           white_paper_downloaded: boolean | null
           zoho_sync_error: string | null
         }
+        ComputedFields: never
         Insert: {
           company_name: string
           created_at?: string
@@ -268,30 +324,119 @@ export type Database = {
         }
         Relationships: []
       }
-      resume_profiles: {
+      leads_epf_advisory: {
+        Row: {
+          bigin_contact_error: string | null
+          bigin_contact_status: string
+          bigin_deal_error: string | null
+          bigin_deal_status: string
+          campaigns_error: string | null
+          campaigns_last_attempt_at: string | null
+          campaigns_status: string
+          consent_at: string | null
+          consent_given: boolean
+          created_at: string
+          crm_account_id: string | null
+          crm_deal_id: string | null
+          crm_last_attempt_at: string | null
+          crm_record_id: string | null
+          crm_sync_error: string | null
+          crm_sync_status: string
+          db_status: string
+          delivery_error: string | null
+          delivery_last_attempt_at: string | null
+          delivery_status: string
+          email: string
+          email_normalized: string
+          full_name: string
+          id: string
+          organisation_name: string
+          phone: string
+          phone_normalized: string
+          submitted_at: string
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          bigin_contact_error?: string | null
+          bigin_contact_status?: string
+          bigin_deal_error?: string | null
+          bigin_deal_status?: string
+          campaigns_error?: string | null
+          campaigns_last_attempt_at?: string | null
+          campaigns_status?: string
+          consent_at?: string | null
+          consent_given?: boolean
+          created_at?: string
+          crm_account_id?: string | null
+          crm_deal_id?: string | null
+          crm_last_attempt_at?: string | null
+          crm_record_id?: string | null
+          crm_sync_error?: string | null
+          crm_sync_status?: string
+          db_status?: string
+          delivery_error?: string | null
+          delivery_last_attempt_at?: string | null
+          delivery_status?: string
+          email: string
+          email_normalized: string
+          full_name: string
+          id?: string
+          organisation_name: string
+          phone: string
+          phone_normalized: string
+          submitted_at?: string
+          updated_at?: string
+        }
+        Update: {
+          bigin_contact_error?: string | null
+          bigin_contact_status?: string
+          bigin_deal_error?: string | null
+          bigin_deal_status?: string
+          campaigns_error?: string | null
+          campaigns_last_attempt_at?: string | null
+          campaigns_status?: string
+          consent_at?: string | null
+          consent_given?: boolean
+          created_at?: string
+          crm_account_id?: string | null
+          crm_deal_id?: string | null
+          crm_last_attempt_at?: string | null
+          crm_record_id?: string | null
+          crm_sync_error?: string | null
+          crm_sync_status?: string
+          db_status?: string
+          delivery_error?: string | null
+          delivery_last_attempt_at?: string | null
+          delivery_status?: string
+          email?: string
+          email_normalized?: string
+          full_name?: string
+          id?: string
+          organisation_name?: string
+          phone?: string
+          phone_normalized?: string
+          submitted_at?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
+      ops_keys: {
         Row: {
           created_at: string
-          data: Json
-          id: string
-          label: string
-          updated_at: string
-          user_id: string
+          key_hash: string
+          name: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
-          data: Json
-          id?: string
-          label?: string
-          updated_at?: string
-          user_id?: string
+          key_hash: string
+          name: string
         }
         Update: {
           created_at?: string
-          data?: Json
-          id?: string
-          label?: string
-          updated_at?: string
-          user_id?: string
+          key_hash?: string
+          name?: string
         }
         Relationships: []
       }
@@ -302,6 +447,7 @@ export type Database = {
           role: Database["public"]["Enums"]["app_role"]
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -313,6 +459,43 @@ export type Database = {
           id?: string
           role?: Database["public"]["Enums"]["app_role"]
           user_id?: string
+        }
+        Relationships: []
+      }
+      zoho_oauth_state: {
+        Row: {
+          access_api_domain: string | null
+          access_expires_at: string | null
+          access_token: string | null
+          api_domain: string | null
+          grant_code_hash: string
+          id: string
+          refresh_token: string
+          scope: string | null
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          access_api_domain?: string | null
+          access_expires_at?: string | null
+          access_token?: string | null
+          api_domain?: string | null
+          grant_code_hash: string
+          id?: string
+          refresh_token: string
+          scope?: string | null
+          updated_at?: string
+        }
+        Update: {
+          access_api_domain?: string | null
+          access_expires_at?: string | null
+          access_token?: string | null
+          api_domain?: string | null
+          grant_code_hash?: string
+          id?: string
+          refresh_token?: string
+          scope?: string | null
+          updated_at?: string
         }
         Relationships: []
       }
@@ -346,12 +529,12 @@ export type Tables<
   DefaultSchemaTableNameOrOptions extends
     | keyof (DefaultSchema["Tables"] & DefaultSchema["Views"])
     | { schema: keyof DatabaseWithoutInternals },
-  TableName extends DefaultSchemaTableNameOrOptions extends {
+  TableName extends (DefaultSchemaTableNameOrOptions extends {
     schema: keyof DatabaseWithoutInternals
   }
     ? keyof (DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Tables"] &
         DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Views"])
-    : never = never,
+    : never) = never,
 > = DefaultSchemaTableNameOrOptions extends {
   schema: keyof DatabaseWithoutInternals
 }
@@ -375,11 +558,11 @@ export type TablesInsert<
   DefaultSchemaTableNameOrOptions extends
     | keyof DefaultSchema["Tables"]
     | { schema: keyof DatabaseWithoutInternals },
-  TableName extends DefaultSchemaTableNameOrOptions extends {
+  TableName extends (DefaultSchemaTableNameOrOptions extends {
     schema: keyof DatabaseWithoutInternals
   }
     ? keyof DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Tables"]
-    : never = never,
+    : never) = never,
 > = DefaultSchemaTableNameOrOptions extends {
   schema: keyof DatabaseWithoutInternals
 }
@@ -400,11 +583,11 @@ export type TablesUpdate<
   DefaultSchemaTableNameOrOptions extends
     | keyof DefaultSchema["Tables"]
     | { schema: keyof DatabaseWithoutInternals },
-  TableName extends DefaultSchemaTableNameOrOptions extends {
+  TableName extends (DefaultSchemaTableNameOrOptions extends {
     schema: keyof DatabaseWithoutInternals
   }
     ? keyof DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Tables"]
-    : never = never,
+    : never) = never,
 > = DefaultSchemaTableNameOrOptions extends {
   schema: keyof DatabaseWithoutInternals
 }
@@ -425,11 +608,11 @@ export type Enums<
   DefaultSchemaEnumNameOrOptions extends
     | keyof DefaultSchema["Enums"]
     | { schema: keyof DatabaseWithoutInternals },
-  EnumName extends DefaultSchemaEnumNameOrOptions extends {
+  EnumName extends (DefaultSchemaEnumNameOrOptions extends {
     schema: keyof DatabaseWithoutInternals
   }
     ? keyof DatabaseWithoutInternals[DefaultSchemaEnumNameOrOptions["schema"]]["Enums"]
-    : never = never,
+    : never) = never,
 > = DefaultSchemaEnumNameOrOptions extends {
   schema: keyof DatabaseWithoutInternals
 }
@@ -442,11 +625,11 @@ export type CompositeTypes<
   PublicCompositeTypeNameOrOptions extends
     | keyof DefaultSchema["CompositeTypes"]
     | { schema: keyof DatabaseWithoutInternals },
-  CompositeTypeName extends PublicCompositeTypeNameOrOptions extends {
+  CompositeTypeName extends (PublicCompositeTypeNameOrOptions extends {
     schema: keyof DatabaseWithoutInternals
   }
     ? keyof DatabaseWithoutInternals[PublicCompositeTypeNameOrOptions["schema"]]["CompositeTypes"]
-    : never = never,
+    : never) = never,
 > = PublicCompositeTypeNameOrOptions extends {
   schema: keyof DatabaseWithoutInternals
 }
