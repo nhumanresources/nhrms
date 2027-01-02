@@ -18,10 +18,13 @@
   "workspace": {
     "packageJson": {
       "dependencies": [
+        "npm:@anthropic-ai/sdk@1",
+        "npm:@supabase/supabase-js@2",
         "npm:drizzle-kit@0",
         "npm:drizzle-orm@0",
         "npm:postgres@^3.4.9",
-        "npm:qrcode@^1.5.4"
+        "npm:qrcode@^1.5.4",
+        "npm:zod@3.24.2"
       ]
     }
   }
