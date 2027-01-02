@@ -19,6 +19,8 @@ export interface Job {
   tags: string[];
   /** nHRMS jobs only: questions the hiring team asks every applicant */
   questions?: string[];
+  /** Zoho Recruit openings: required experience, e.g. "5+ years" */
+  experience?: string;
 }
 
 export interface JobMatch {
@@ -62,10 +64,11 @@ export function matchJob(r: Resume, job: Job, skills = profileSkills(r)): JobMat
   const titleHit = wanted.length ? wanted.filter((w) => mine.has(w)).length / wanted.length : 0;
 
   const skillScore = jobSkills.length ? matched.length / jobSkills.length : 0;
-  // A job that names few skills should not score 100 from a single overlap.
-  const confidence = Math.min(1, jobSkills.length / 4);
+  // A job that names few skills we recognise should not rank high from one or
+  // two overlaps (e.g. an engineering role that mentions "manufacturing" once).
+  const confidence = Math.min(1, jobSkills.length / 5);
   const raw = jobSkills.length
-    ? 0.65 * skillScore * (0.6 + 0.4 * confidence) + 0.35 * titleHit
+    ? 0.65 * skillScore * (0.25 + 0.75 * confidence) + 0.35 * titleHit
     : 0.8 * titleHit;
   const score = Math.max(0, Math.min(100, Math.round(raw * 100)));
 
